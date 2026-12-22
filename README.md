@@ -1,8 +1,9 @@
 # NeoAnthropocene · AI Engineer
 
-I build AI agent harnesses and design serverless cloud architectures. I use ComfyUI and diffusion models to create image and video workflows.
+I build expert AI agent frameworks working on different harnesses and design serverless cloud architectures for API endpoints.
 
-I contributed [Google Antigravity support](https://github.com/artokun/comfyui-mcp/pull/50) to `comfyui-mcp` and [tested four ways to run ComfyUI with a creative agent](https://neoanthropocene.github.io/Articles/ComfyUI/agentic-comfyui-mcp/).
+I use ComfyUI locally and in the cloud to create workflows and custom nodes that produce images, videos, audio and reasoning for solving complex problems with the help of diffusion models.
+
 
 [Personal site](https://neoanthropocene.github.io/) · [GitHub](https://github.com/NeoAnthropocene)
 
