@@ -1,6 +1,8 @@
 name: Publish website
 
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
 
 permissions: {}
@@ -21,11 +23,15 @@ jobs:
       - name: Assemble website
         run: |
           mkdir _site
-          git archive HEAD .nojekyll README.md index.html ComfyUI | tar -x --exclude='*/.*' -C _site
+          git archive HEAD .nojekyll index.html Articles | tar -x --exclude='*/.*' -C _site
           if [[ -n "$(find _site -type l -print -quit)" ]]; then
             echo 'The site artifact cannot contain symbolic links.' >&2
             exit 1
           fi
+          legacy=_site/ComfyUI/agentic-comfyui-mcp
+          mkdir -p "$legacy"
+          cp .github/pages/legacy-comfyui.html "$legacy/index.html"
+          cp -R _site/Articles/ComfyUI/agentic-comfyui-mcp/evidence "$legacy/evidence"
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: _site
